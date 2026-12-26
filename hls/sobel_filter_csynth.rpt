@@ -1,0 +1,190 @@
+
+
+================================================================
+== Vitis HLS Report for 'sobel_filter'
+================================================================
+* Date:           Tue Dec 22 10:09:41 2026
+
+* Version:        2025.2 (Build 6295257 on Nov 14 2025)
+* Project:        sobel_axis
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynquplus
+* Target device:  xczu7ev-ffvc1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  6.399 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+--------+--------+---------+
+    |  Latency (cycles) |  Latency (absolute) |     Interval    | Pipeline|
+    |   min   |   max   |    min   |    max   |   min  |   max  |   Type  |
+    +---------+---------+----------+----------+--------+--------+---------+
+    |   262665|   262665|  2.627 ms|  2.627 ms|  262666|  262666|       no|
+    +---------+---------+----------+----------+--------+--------+---------+
+
+    + Detail: 
+        * Instance: 
+        +---------------------------------------------------+-----------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |                                                   |                                         |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+        |                      Instance                     |                  Module                 |   min   |   max   |    min   |    max   | min | max |        Type       |
+        +---------------------------------------------------+-----------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |grp_sobel_filter_Pipeline_VITIS_LOOP_45_1_fu_62    |sobel_filter_Pipeline_VITIS_LOOP_45_1    |      514|      514|  5.140 us|  5.140 us|    0|    0|  loop pipeline stp|
+        |grp_sobel_filter_Pipeline_ROW_LOOP_COL_LOOP_fu_70  |sobel_filter_Pipeline_ROW_LOOP_COL_LOOP  |   262147|   262147|  2.621 ms|  2.621 ms|    0|    0|  loop pipeline stp|
+        +---------------------------------------------------+-----------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|       2|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        0|     -|     161|     666|    0|
+|Memory           |        2|     -|       0|       0|    0|
+|Multiplexer      |        -|     -|       0|     206|    -|
+|Register         |        -|     -|      18|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        2|     0|     179|     874|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |      624|  1728|  460800|  230400|   96|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |       ~0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +---------------------------------------------------+-----------------------------------------+---------+----+-----+-----+-----+
+    |                      Instance                     |                  Module                 | BRAM_18K| DSP|  FF | LUT | URAM|
+    +---------------------------------------------------+-----------------------------------------+---------+----+-----+-----+-----+
+    |CTRL_s_axi_U                                       |CTRL_s_axi                               |        0|   0|   36|   40|    0|
+    |grp_sobel_filter_Pipeline_ROW_LOOP_COL_LOOP_fu_70  |sobel_filter_Pipeline_ROW_LOOP_COL_LOOP  |        0|   0|  113|  564|    0|
+    |grp_sobel_filter_Pipeline_VITIS_LOOP_45_1_fu_62    |sobel_filter_Pipeline_VITIS_LOOP_45_1    |        0|   0|   12|   62|    0|
+    +---------------------------------------------------+-----------------------------------------+---------+----+-----+-----+-----+
+    |Total                                              |                                         |        0|   0|  161|  666|    0|
+    +---------------------------------------------------+-----------------------------------------+---------+----+-----+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +--------------+------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |    Memory    |         Module         | BRAM_18K| FF| LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +--------------+------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |line_buf_U    |line_buf_RAM_AUTO_1R1W  |        1|  0|   0|    0|   512|    8|     1|         4096|
+    |line_buf_1_U  |line_buf_RAM_AUTO_1R1W  |        1|  0|   0|    0|   512|    8|     1|         4096|
+    +--------------+------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |Total         |                        |        2|  0|   0|    0|  1024|   16|     2|         8192|
+    +--------------+------------------------+---------+---+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |                            Variable Name                            | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |grp_sobel_filter_Pipeline_ROW_LOOP_COL_LOOP_fu_70_out_stream_TREADY  |       and|   0|  0|   2|           1|           1|
+    +---------------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                                                |          |   0|  0|   2|           1|           1|
+    +---------------------------------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------------+----+-----------+-----+-----------+
+    |              Name             | LUT| Input Size| Bits| Total Bits|
+    +-------------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                      |  31|          6|    1|          6|
+    |in_stream_TREADY_int_regslice  |   9|          2|    1|          2|
+    |line_buf_1_address0            |  14|          3|    9|         27|
+    |line_buf_1_ce0                 |  14|          3|    1|          3|
+    |line_buf_1_ce1                 |   9|          2|    1|          2|
+    |line_buf_1_d0                  |  14|          3|    8|         24|
+    |line_buf_1_we0                 |  14|          3|    1|          3|
+    |line_buf_address0              |  14|          3|    9|         27|
+    |line_buf_ce0                   |  14|          3|    1|          3|
+    |line_buf_ce1                   |   9|          2|    1|          2|
+    |line_buf_d0                    |  14|          3|    8|         24|
+    |line_buf_we0                   |  14|          3|    1|          3|
+    |out_stream_TDATA_int_regslice  |   9|          2|    8|         16|
+    |out_stream_TKEEP_int_regslice  |   9|          2|    1|          2|
+    |out_stream_TLAST_int_regslice  |   9|          2|    1|          2|
+    |out_stream_TSTRB_int_regslice  |   9|          2|    1|          2|
+    +-------------------------------+----+-----------+-----+-----------+
+    |Total                          | 206|         44|   53|        148|
+    +-------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------------------------------------+---+----+-----+-----------+
+    |                              Name                              | FF| LUT| Bits| Const Bits|
+    +----------------------------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                                       |  5|   0|    5|          0|
+    |grp_sobel_filter_Pipeline_ROW_LOOP_COL_LOOP_fu_70_ap_start_reg  |  1|   0|    1|          0|
+    |grp_sobel_filter_Pipeline_VITIS_LOOP_45_1_fu_62_ap_start_reg    |  1|   0|    1|          0|
+    |out_stream_TDATA_reg                                            |  8|   0|    8|          0|
+    |out_stream_TKEEP_reg                                            |  1|   0|    1|          0|
+    |out_stream_TLAST_reg                                            |  1|   0|    1|          0|
+    |out_stream_TSTRB_reg                                            |  1|   0|    1|          0|
+    +----------------------------------------------------------------+---+----+-----+-----------+
+    |Total                                                           | 18|   0|   18|          0|
+    +----------------------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+---------------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  |    Source Object    |    C Type    |
++--------------------+-----+-----+------------+---------------------+--------------+
+|s_axi_CTRL_AWVALID  |   in|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_AWREADY  |  out|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_AWADDR   |   in|    4|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_WVALID   |   in|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_WREADY   |  out|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_WDATA    |   in|   32|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_WSTRB    |   in|    4|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_ARVALID  |   in|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_ARREADY  |  out|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_ARADDR   |   in|    4|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_RVALID   |  out|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_RREADY   |   in|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_RDATA    |  out|   32|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_RRESP    |  out|    2|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_BVALID   |  out|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_BREADY   |   in|    1|       s_axi|                 CTRL|   return void|
+|s_axi_CTRL_BRESP    |  out|    2|       s_axi|                 CTRL|   return void|
+|ap_clk              |   in|    1|  ap_ctrl_hs|         sobel_filter|  return value|
+|ap_rst_n            |   in|    1|  ap_ctrl_hs|         sobel_filter|  return value|
+|interrupt           |  out|    1|  ap_ctrl_hs|         sobel_filter|  return value|
+|in_stream_TDATA     |   in|    8|        axis|   in_stream_V_data_V|       pointer|
+|in_stream_TVALID    |   in|    1|        axis|   in_stream_V_last_V|       pointer|
+|in_stream_TREADY    |  out|    1|        axis|   in_stream_V_last_V|       pointer|
+|in_stream_TLAST     |   in|    1|        axis|   in_stream_V_last_V|       pointer|
+|in_stream_TKEEP     |   in|    1|        axis|   in_stream_V_keep_V|       pointer|
+|in_stream_TSTRB     |   in|    1|        axis|   in_stream_V_strb_V|       pointer|
+|out_stream_TDATA    |  out|    8|        axis|  out_stream_V_data_V|       pointer|
+|out_stream_TVALID   |  out|    1|        axis|  out_stream_V_last_V|       pointer|
+|out_stream_TREADY   |   in|    1|        axis|  out_stream_V_last_V|       pointer|
+|out_stream_TLAST    |  out|    1|        axis|  out_stream_V_last_V|       pointer|
+|out_stream_TKEEP    |  out|    1|        axis|  out_stream_V_keep_V|       pointer|
+|out_stream_TSTRB    |  out|    1|        axis|  out_stream_V_strb_V|       pointer|
++--------------------+-----+-----+------------+---------------------+--------------+
+
